@@ -1,0 +1,8 @@
+*.zarr
+**/__pycache__/
+*.egg-info/
+*.dist-info/
+.env
+catboost_info
+runs
+cache

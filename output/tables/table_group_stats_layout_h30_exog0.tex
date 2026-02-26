@@ -1,0 +1,20 @@
+\begin{tabular}{llcccccc}
+\toprule
+ & group & \multicolumn{3}{c}{SELECTED} & \multicolumn{3}{c}{RANDOM} \\
+ & model & NAIVE & RIDGE & XGB & NAIVE & RIDGE & XGB \\
+metric & stat &  &  &  &  &  &  \\
+\midrule
+\multirow[t]{3}{*}{KGE} & max & -0.052 & -0.010 & -0.009 & 0.269 & -0.166 & 0.190 \\
+ & mean & -0.245 & -0.193 & -0.302 & -0.021 & -0.273 & -0.142 \\
+ & std & 0.159 & 0.116 & 0.250 & 0.168 & 0.100 & 0.278 \\
+\cline{1-8}
+\multirow[t]{3}{*}{RMSE} & min & 1.298 & 1.183 & 1.182 & 0.432 & 0.400 & 0.387 \\
+ & mean & 2.530 & 2.160 & 2.353 & 0.878 & 0.936 & 1.418 \\
+ & std & 1.165 & 0.795 & 0.888 & 0.410 & 0.437 & 1.018 \\
+\cline{1-8}
+\multirow[t]{3}{*}{MAPE} & min & 0.203 & 0.178 & 0.170 & 0.113 & 0.105 & 0.107 \\
+ & mean & 0.325 & 0.385 & 0.398 & 0.246 & 0.259 & 0.486 \\
+ & std & 0.154 & 0.313 & 0.254 & 0.179 & 0.227 & 0.592 \\
+\cline{1-8}
+\bottomrule
+\end{tabular}

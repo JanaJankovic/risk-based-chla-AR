@@ -1,0 +1,61 @@
+{
+  "area_file_processed": "data\\processed\\area_06.csv",
+  "hpo_budget_total": 30,
+  "hard_start_date": "1997-09-20",
+  "raw_missing_sum": 5424,
+  "stage1": {
+    "status": "ok",
+    "best_name": "hgb",
+    "best_params": {
+      "max_iter": 1000,
+      "learning_rate": 0.05,
+      "max_depth": 10,
+      "min_samples_leaf": 50,
+      "l2_regularization": 1.0
+    },
+    "selection_rule": {
+      "primary": "kge",
+      "tiebreak": [
+        "roughness",
+        "rmse"
+      ]
+    },
+    "best_val_kge": 0.5101565837531925,
+    "best_val_rmse": 0.5171102280307976,
+    "best_valmda": 0.5161987041036717,
+    "best_valroughness": 0.4674965796225172,
+    "val_metrics": {
+      "kge": 0.5101565837531925,
+      "rmse": 0.5171102280307976,
+      "mape": 0.3918213426519846,
+      "r2": 0.3209744643027279,
+      "mda": 0.5161987041036717,
+      "roughness": 0.4674965796225172
+    },
+    "test_metrics": {
+      "kge": 0.496492895987248,
+      "rmse": 0.626433219619236,
+      "mape": 0.4326544577810428,
+      "r2": 0.2655426808129635,
+      "mda": 0.44612068965517243,
+      "roughness": 0.5015078326989906
+    },
+    "n_obs_used": 4643,
+    "n_rows_used": 10067,
+    "models_available": [
+      "hgb",
+      "xgb",
+      "cat"
+    ]
+  },
+  "stage2": {
+    "status": "ok",
+    "n_rows": 10067,
+    "n_fit_rows": 4643,
+    "n_filled": 5424,
+    "remaining_missing": 0
+  },
+  "cutoff_start_date": "1997-09-20",
+  "final_rows": 10067,
+  "final_missing_sum": 0
+}

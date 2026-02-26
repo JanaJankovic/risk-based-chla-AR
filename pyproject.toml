@@ -1,0 +1,54 @@
+[project]
+name = "chla"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python =">=3.10.6"
+dependencies = [
+    "bs4>=0.0.2",
+    "catboost>=1.2.8",
+    "cdsapi>=0.7.7",
+    "contextily>=1.7.0",
+    "copernicusmarine>=2.2.5",
+    "dotenv>=0.9.9",
+    "geodatasets>=2026.1.0",
+    "geopandas>=1.1.2",
+    "h5netcdf>=1.7.3",
+    "matplotlib>=3.10.8",
+    "netcdf4>=1.7.3",
+    "numpy>=2.2.6",
+    "pandas>=2.3.3",
+    "requests>=2.32.5",
+    "scikit-learn>=1.7.2",
+    "statsmodels>=0.14.6",
+    "xarray>=2025.6.1",
+    "xgboost>=3.1.3",
+    "scikit-image>=0.25.2",
+    "shapely>=2.0",
+    "jinja2>=3.1.6",
+]
+
+
+[tool.uv]
+package = true
+
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
+
+
+[project.scripts]
+fetch_basins = "src.cmd.fetch_basins:main"
+fetch_chla = "src.cmd.fetch_chla:main"
+build = "src.cmd.build_cube:main"
+extract = "src.cmd.extract:main"
+fetch_era5 = "src.cmd.fetch_era5:main"
+combine = "src.cmd.combine:main"
+impute = "src.cmd.impute:main"
+experiment = "src.cmd.experiment:main"
+anl = "src.cmd.analysis:main"
+plot = "src.cmd.plot:main"
