@@ -7,39 +7,19 @@
     "status": "ok",
     "best_name": "xgb",
     "best_params": {
-      "n_estimators": 2000,
-      "learning_rate": 0.1,
-      "max_depth": 3,
-      "subsample": 1.0,
-      "colsample_bytree": 0.6,
-      "reg_lambda": 10.0
+      "n_estimators": 1000,
+      "learning_rate": 0.05,
+      "max_depth": 5,
+      "subsample": 0.8,
+      "colsample_bytree": 0.8,
+      "reg_lambda": 0.0
     },
     "selection_rule": {
-      "primary": "kge",
-      "tiebreak": [
-        "roughness",
-        "rmse"
-      ]
+      "primary": "kge"
     },
-    "best_val_kge": -0.004953595593276905,
-    "best_val_rmse": 0.6288574474385898,
-    "best_valmda": 0.5289473684210526,
-    "best_valroughness": 0.23298966955775952,
+    "best_val_kge": 0.0753618017277875,
     "val_metrics": {
-      "kge": -0.004953595593276905,
-      "rmse": 0.6288574474385898,
-      "mape": 0.2408185203971919,
-      "r2": 0.028270152881208044,
-      "mda": 0.5289473684210526,
-      "roughness": 0.23298966955775952
-    },
-    "test_metrics": {
-      "kge": 0.09298896013902358,
-      "rmse": 0.5519926120779576,
-      "mape": 0.258395847746723,
-      "r2": 0.04879227862694713,
-      "mda": 0.4743758212877792,
-      "roughness": 0.24632442000922758
+      "kge": 0.0753618017277875
     },
     "n_obs_used": 3811,
     "n_rows_used": 10067,

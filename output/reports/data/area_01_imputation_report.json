@@ -5,41 +5,20 @@
   "raw_missing_sum": 5283,
   "stage1": {
     "status": "ok",
-    "best_name": "xgb",
+    "best_name": "hgb",
     "best_params": {
-      "n_estimators": 2000,
+      "max_iter": 600,
       "learning_rate": 0.1,
-      "max_depth": 3,
-      "subsample": 1.0,
-      "colsample_bytree": 1.0,
-      "reg_lambda": 1.0
+      "max_depth": 10,
+      "min_samples_leaf": 10,
+      "l2_regularization": 1.0
     },
     "selection_rule": {
-      "primary": "kge",
-      "tiebreak": [
-        "roughness",
-        "rmse"
-      ]
+      "primary": "kge"
     },
-    "best_val_kge": 0.383626301171336,
-    "best_val_rmse": 3.489967514210281,
-    "best_valmda": 0.48427672955974843,
-    "best_valroughness": 2.9191432879490673,
+    "best_val_kge": 0.38464056011271475,
     "val_metrics": {
-      "kge": 0.383626301171336,
-      "rmse": 3.489967514210281,
-      "mape": 2.3153926070811472,
-      "r2": 0.1966994129554529,
-      "mda": 0.48427672955974843,
-      "roughness": 2.9191432879490673
-    },
-    "test_metrics": {
-      "kge": 0.35340076167970536,
-      "rmse": 4.057898686577976,
-      "mape": 2.677582749958912,
-      "r2": 0.12752134303678642,
-      "mda": 0.48535564853556484,
-      "roughness": 2.899504423082324
+      "kge": 0.38464056011271475
     },
     "n_obs_used": 4784,
     "n_rows_used": 10067,

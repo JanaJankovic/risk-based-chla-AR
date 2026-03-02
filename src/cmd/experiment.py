@@ -78,9 +78,9 @@ def main():
             run_regressor(csv_path, h, model_name="ridge", exog=False)
             run_regressor(csv_path, h, model_name="xgboost", exog=False)
 
-    for i in range(1, K_AREAS + 1):
-        csv_path = PROCESS_DIR / f"area_0{i}.csv"
-        for h in HORIZONS:
-            run_naive(csv_path, h)
-            run_regressor(csv_path, h, model_name="ridge", exog=True)
-            run_regressor(csv_path, h, model_name="xgboost", exog=True)
+    # for i in range(1, K_AREAS + 1):
+    #     csv_path = PROCESS_DIR / f"area_0{i}.csv"
+    #     for h in HORIZONS:
+    #         run_naive(csv_path, h)
+    #         run_regressor(csv_path, h, model_name="ridge", exog=True)
+    #         run_regressor(csv_path, h, model_name="xgboost", exog=True)

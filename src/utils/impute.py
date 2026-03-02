@@ -40,9 +40,9 @@ WEATHER_PREF = [
     "v100",
 ]
 
-LAGS = [1, 2, 3, 7]
-VAL_FRAC = 0.10
-TEST_FRAC = 0.20
+LAGS: Tuple[int, ...] = (1, 2, 3, 7)
+ROLL_WINDOWS: Tuple[int, ...] = (3, 7, 14)  # uses past values only (shifted by 1)
+VAL_FRAC = 0.20
 
 HPO_BUDGET_TOTAL = 30  # TOTAL trials across all models
 RANDOM_STATE = 42
@@ -144,11 +144,6 @@ def choose_base_columns(df: pd.DataFrame) -> List[str]:
         if c in df.columns and c not in cols:
             cols.append(c)
     return cols
-
-
-# ---------- config (y-only feature engineering) ----------
-LAGS: Tuple[int, ...] = (1, 2, 3, 7)
-ROLL_WINDOWS: Tuple[int, ...] = (3, 7, 14)  # uses past values only (shifted by 1)
 
 
 # ---------------- helpers ----------------

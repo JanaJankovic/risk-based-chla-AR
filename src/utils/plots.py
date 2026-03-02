@@ -511,7 +511,7 @@ def plot_map_overlay(
             except (TypeError, ValueError):
                 return None
             if 1 <= n <= 5:
-                return f"A{n}"
+                return f"I{n}"
             if 6 <= n <= 10:
                 return f"R{n - 5}"
             return None  # hide anything outside 1..10

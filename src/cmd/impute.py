@@ -6,10 +6,9 @@ import numpy as np
 import pandas as pd
 from tqdm import tqdm
 from sklearn.base import clone
-from sklearn.metrics import mean_absolute_error, r2_score
 from src.utils.dirs import PROCESS_DIR, REPORT_DIR
 from src.utils.impute import *
-from src.utils.evaluate import calculate_mda, kge, roughness
+from src.utils.evaluate import kge
 
 import warnings
 
@@ -50,18 +49,18 @@ def build_y_features_only(
     return d, exog_cols, y_feat_cols
 
 
-def split_obs_idx(d: pd.DataFrame) -> Tuple[np.ndarray, np.ndarray, np.ndarray]:
+def split_obs_idx_train_val(d: pd.DataFrame) -> Tuple[np.ndarray, np.ndarray]:
     obs = np.where(d[Y_COL].notna().to_numpy())[0]
-
     n = len(obs)
-    n_test = max(1, int(round(n * TEST_FRAC)))
-    n_val = max(1, int(round(n * VAL_FRAC)))
-    n_train = max(1, n - n_val - n_test)
+    if n < 2:
+        raise ValueError("Not enough observed points for a train/val split.")
 
-    train = obs[:n_train]
-    val = obs[n_train : n_train + n_val]
-    test = obs[n_train + n_val : n_train + n_val + n_test]
-    return train, val, test
+    n_val = max(1, int(round(n * VAL_FRAC)))
+    n_val = min(n_val, n - 1)  # keep at least 1 train point
+
+    train = obs[: n - n_val]
+    val = obs[n - n_val :]
+    return train, val
 
 
 def hpo_select(
@@ -74,15 +73,13 @@ def hpo_select(
     X2 = X.astype(float)
 
     y2 = log1p_safe(d2[Y_COL].astype(float).to_numpy())
-    tr, va, te = split_obs_idx(d2)
+    tr, va = split_obs_idx_train_val(d2)
 
     ytr = y2[tr]
     yva = y2[va]
-    yte = y2[te]
 
     Xtr = X2.iloc[tr]
     Xva = X2.iloc[va]
-    Xte = X2.iloc[te]
 
     bank = model_bank()
     available = list(bank.keys())
@@ -102,77 +99,38 @@ def hpo_select(
         pred_va_raw = expm1_safe(np.asarray(pred_va, dtype=float))
         yva_raw = expm1_safe(yva)
 
-        rmse_va = float(rmse(yva_raw, pred_va_raw))
         kge_va = float(kge(yva_raw, pred_va_raw)["kge"])
-        mda_va = float(calculate_mda(yva_raw, pred_va_raw))
-        rough_va = float(roughness(pred_va_raw))
 
-        trials.append(
-            {
-                "name": name,
-                "params": params,
-                "kge": kge_va,
-                "rmse": rmse_va,
-                "mda": mda_va,
-                "rough": rough_va,
-            }
-        )
+        trials.append({"name": name, "params": params, "kge": kge_va})
 
         best_kge_so_far = max(t["kge"] for t in trials if np.isfinite(t["kge"]))
-        best_rmse_so_far = min(t["rmse"] for t in trials)
-        pbar.set_postfix(
-            {
-                "kge_best": f"{best_kge_so_far:.4f}",
-                "rmse_best": f"{best_rmse_so_far:.4f}",
-            }
-        )
+        pbar.set_postfix({"kge_best": f"{best_kge_so_far:.4f}"})
 
-    # Primary selection: maximize KGE
-    # Tiebreak: lower roughness, then lower RMSE
-    trials.sort(key=lambda t: (-t["kge"], t["rough"], t["rmse"]))
+    # Selection: maximize KGE (only)
+    trials.sort(key=lambda t: -t["kge"])
     best = trials[0]
 
     best_name = best["name"]
     best_params = best["params"]
 
+    # Report validation metrics for the selected configuration
     est = clone(bank[best_name].estimator).set_params(**best_params)
     est.fit(Xtr, ytr)
     pred_va = est.predict(Xva)
-    pred_te = est.predict(Xte)
 
     pred_va_raw = expm1_safe(np.asarray(pred_va, dtype=float))
-    pred_te_raw = expm1_safe(np.asarray(pred_te, dtype=float))
     yva_raw = expm1_safe(yva)
-    yte_raw = expm1_safe(yte)
 
     return {
         "status": "ok",
         "best_name": best_name,
         "best_params": best_params,
-        "selection_rule": {"primary": "kge", "tiebreak": ["roughness", "rmse"]},
+        "selection_rule": {"primary": "kge"},
         "best_val_kge": float(best["kge"]),
-        "best_val_rmse": float(best["rmse"]),
-        "best_valmda": float(best["mda"]),
-        "best_valroughness": float(best["rough"]),
-        "val_metrics": {
-            "kge": float(kge(yva_raw, pred_va_raw)["kge"]),
-            "rmse": float(rmse(yva_raw, pred_va_raw)),
-            "mape": float(mean_absolute_error(yva_raw, pred_va_raw)),
-            "r2": float(r2_score(yva_raw, pred_va_raw)),
-            "mda": float(calculate_mda(yva_raw, pred_va_raw)),
-            "roughness": float(roughness(pred_va_raw)),
-        },
-        "test_metrics": {
-            "kge": float(kge(yte_raw, pred_te_raw)["kge"]),
-            "rmse": float(rmse(yte_raw, pred_te_raw)),
-            "mape": float(mean_absolute_error(yte_raw, pred_te_raw)),
-            "r2": float(r2_score(yte_raw, pred_te_raw)),
-            "mda": float(calculate_mda(yte_raw, pred_te_raw)),
-            "roughness": float(roughness(pred_te_raw)),
-        },
+        "val_metrics": {"kge": float(kge(yva_raw, pred_va_raw)["kge"])},
         "n_obs_used": int(d2[Y_COL].notna().sum()),
         "n_rows_used": int(len(d2)),
-        "models_available": list(model_bank().keys()),
+        "models_available": list(bank.keys()),
     }
 
 
